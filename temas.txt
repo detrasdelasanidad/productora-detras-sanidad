@@ -1,104 +1,101 @@
 
-100 COSAS QUE NO SABÍAS DE SANIDAD
-DETRÁS DE LA SANIDAD
-
-01. ¿Qué ocurre realmente cuando llegas a Urgencias?
-02. ¿Cómo funciona el triaje hospitalario?
-03. ¿Por qué algunos pacientes pasan antes que otros?
-04. ¿Qué diferencia hay entre el 061 y el 112?
-05. ¿Qué ocurre dentro de una ambulancia?
-06. ¿Cómo se organiza una UCI?
-07. ¿Qué sucede cuando ingresas en un hospital?
-08. ¿Cómo funciona un hospital por dentro?
-09. ¿Qué ocurre durante una operación?
-10. ¿Cómo funciona la anestesia general?
-11. ¿Qué sucede en una sala de reanimación?
-12. ¿Qué es un hospital de día?
-13. ¿Qué diferencia hay entre un CAP, un CUAP y un hospital?
-14. ¿Cómo se organiza una planta de hospitalización?
-15. ¿Qué ocurre cuando un paciente necesita aislamiento?
-16. ¿Cómo se controla una infección hospitalaria?
-17. ¿Qué es una infección nosocomial?
-18. ¿Cómo se limpian y esterilizan los instrumentos quirúrgicos?
-19. ¿Qué ocurre con los residuos sanitarios?
-20. ¿Cómo funciona el banco de sangre?
-21. ¿Qué hace realmente un TCAE?
-22. ¿Qué diferencia hay entre un TCAE y un enfermero?
-23. ¿Quién forma parte del equipo sanitario de un hospital?
-24. ¿Qué hace un celador?
-25. ¿Qué ocurre durante un turno de noche?
-26. ¿Cómo se organiza el trabajo de enfermería?
-27. ¿Qué es el relevo de enfermería?
-28. ¿Cómo se registra la evolución de un paciente?
-29. ¿Qué es la historia clínica electrónica?
-30. ¿Quién puede consultar tu historia clínica?
-31. ¿Cómo se protege la intimidad de los pacientes?
-32. ¿Qué es el consentimiento informado?
-33. ¿Puedes rechazar un tratamiento médico?
-34. ¿Qué derechos tiene un paciente en España?
-35. ¿Qué ocurre cuando un paciente presenta una reclamación?
-36. ¿Cómo se administra un medicamento en un hospital?
-37. ¿Qué significan las vías oral, intravenosa e intramuscular?
-38. ¿Cómo funciona una bomba de perfusión?
-39. ¿Qué ocurre cuando te ponen un suero?
-40. ¿Cómo se conserva la medicación?
-41. ¿Qué es la farmacia hospitalaria?
-42. ¿Cómo se detectan las alergias a medicamentos?
-43. ¿Qué diferencia hay entre un medicamento genérico y uno de marca?
-44. ¿Cómo se autorizan los medicamentos en España?
-45. ¿Qué ocurre cuando se retira un medicamento del mercado?
-46. ¿Cómo funcionan las vacunas?
-47. ¿Qué diferencia hay entre una vacuna y un suero?
-48. ¿Qué es la farmacovigilancia?
-49. ¿Cómo se realiza una transfusión de sangre?
-50. ¿Qué ocurre cuando un medicamento produce una reacción adversa?
-51. ¿Cómo funciona una radiografía?
-52. ¿Qué diferencia hay entre un TAC y una resonancia?
-53. ¿Cómo funciona una ecografía?
-54. ¿Qué ocurre en un laboratorio clínico?
-55. ¿Cómo se analiza una muestra de sangre?
-56. ¿Qué significan los valores de una analítica?
-57. ¿Cómo se identifica una muestra de un paciente?
-58. ¿Qué es la anatomía patológica?
-59. ¿Cómo se detecta una enfermedad mediante una biopsia?
-60. ¿Qué es la medicina nuclear?
-61. ¿Cómo funciona la donación de órganos en España?
-62. ¿Cómo se decide quién recibe un órgano?
-63. ¿Por qué España destaca en trasplantes?
-64. ¿Qué ocurre durante un trasplante?
-65. ¿Qué es la muerte encefálica?
-66. ¿Qué diferencia hay entre cuidados paliativos y sedación paliativa?
-67. ¿Qué ocurre cuando un paciente entra en parada cardiorrespiratoria?
-68. ¿Cómo funciona la reanimación cardiopulmonar?
-69. ¿Qué es un desfibrilador?
-70. ¿Cómo se atiende una emergencia pediátrica?
-71. ¿Cómo funciona el sistema de vacunación en España?
-72. ¿Qué es la salud pública?
-73. ¿Cómo se detecta un brote epidémico?
-74. ¿Qué hace un epidemiólogo?
-75. ¿Cómo se vigilan las enfermedades infecciosas?
-76. ¿Qué diferencia hay entre epidemia y pandemia?
-77. ¿Cómo funciona la vigilancia de la gripe?
-78. ¿Qué es la resistencia a los antibióticos?
-79. ¿Por qué no siempre se recetan antibióticos?
-80. ¿Cómo se investigan las enfermedades raras?
-81. ¿Cuánto cuesta realmente mantener un hospital?
-82. ¿De dónde sale el dinero de la sanidad pública?
-83. ¿Cómo se financia el Sistema Nacional de Salud?
-84. ¿Por qué existen listas de espera?
-85. ¿Cómo se distribuyen los recursos sanitarios entre comunidades?
-86. ¿Qué diferencia hay entre sanidad pública, privada y concertada?
-87. ¿Cómo se contrata a los profesionales sanitarios?
-88. ¿Qué son las oposiciones del sistema sanitario?
-89. ¿Cómo se forma un médico especialista en España?
-90. ¿Qué es el MIR, el EIR y la formación sanitaria especializada?
-91. ¿Qué es la inteligencia artificial en medicina?
-92. ¿Puede un ordenador ayudar a detectar enfermedades?
-93. ¿Cómo funcionan las recetas electrónicas?
-94. ¿Qué es la interoperabilidad de la historia clínica?
-95. ¿Cómo se organiza el transporte sanitario?
-96. ¿Qué ocurre cuando una persona necesita atención sanitaria en otro país?
-97. ¿Cómo funciona la atención sanitaria a domicilio?
-98. ¿Qué es la humanización de la asistencia sanitaria?
-99. ¿Cómo se mide la calidad de un hospital?
-100. ¿Cómo podría ser el hospital del futuro?
+¿Qué ocurre realmente cuando llegas a Urgencias?
+¿Cómo funciona el triaje hospitalario?
+¿Por qué algunos pacientes pasan antes que otros?
+¿Qué diferencia hay entre el 061 y el 112?
+¿Qué ocurre dentro de una ambulancia?
+¿Cómo se organiza una UCI?
+¿Qué sucede cuando ingresas en un hospital?
+¿Cómo funciona un hospital por dentro?
+¿Qué ocurre durante una operación?
+¿Cómo funciona la anestesia general?
+¿Qué sucede en una sala de reanimación?
+¿Qué es un hospital de día?
+¿Qué diferencia hay entre un CAP, un CUAP y un hospital?
+¿Cómo se organiza una planta de hospitalización?
+¿Qué ocurre cuando un paciente necesita aislamiento?
+¿Cómo se controla una infección hospitalaria?
+¿Qué es una infección nosocomial?
+¿Cómo se limpian y esterilizan los instrumentos quirúrgicos?
+¿Qué ocurre con los residuos sanitarios?
+¿Cómo funciona el banco de sangre?
+¿Qué hace realmente un TCAE?
+¿Qué diferencia hay entre un TCAE y un enfermero?
+¿Quién forma parte del equipo sanitario de un hospital?
+¿Qué hace un celador?
+¿Qué ocurre durante un turno de noche?
+¿Cómo se organiza el trabajo de enfermería?
+¿Qué es el relevo de enfermería?
+¿Cómo se registra la evolución de un paciente?
+¿Qué es la historia clínica electrónica?
+¿Quién puede consultar tu historia clínica?
+¿Cómo se protege la intimidad de los pacientes?
+¿Qué es el consentimiento informado?
+¿Puedes rechazar un tratamiento médico?
+¿Qué derechos tiene un paciente en España?
+¿Qué ocurre cuando un paciente presenta una reclamación?
+¿Cómo se administra un medicamento en un hospital?
+¿Qué significan las vías oral, intravenosa e intramuscular?
+¿Cómo funciona una bomba de perfusión?
+¿Qué ocurre cuando te ponen un suero?
+¿Cómo se conserva la medicación?
+¿Qué es la farmacia hospitalaria?
+¿Cómo se detectan las alergias a medicamentos?
+¿Qué diferencia hay entre un medicamento genérico y uno de marca?
+¿Cómo se autorizan los medicamentos en España?
+¿Qué ocurre cuando se retira un medicamento del mercado?
+¿Cómo funcionan las vacunas?
+¿Qué diferencia hay entre una vacuna y un suero?
+¿Qué es la farmacovigilancia?
+¿Cómo se realiza una transfusión de sangre?
+¿Qué ocurre cuando un medicamento produce una reacción adversa?
+¿Cómo funciona una radiografía?
+¿Qué diferencia hay entre un TAC y una resonancia?
+¿Cómo funciona una ecografía?
+¿Qué ocurre en un laboratorio clínico?
+¿Cómo se analiza una muestra de sangre?
+¿Qué significan los valores de una analítica?
+¿Cómo se identifica una muestra de un paciente?
+¿Qué es la anatomía patológica?
+¿Cómo se detecta una enfermedad mediante una biopsia?
+¿Qué es la medicina nuclear?
+¿Cómo funciona la donación de órganos en España?
+¿Cómo se decide quién recibe un órgano?
+¿Por qué España destaca en trasplantes?
+¿Qué ocurre durante un trasplante?
+¿Qué es la muerte encefálica?
+¿Qué diferencia hay entre cuidados paliativos y sedación paliativa?
+¿Qué ocurre cuando un paciente entra en parada cardiorrespiratoria?
+¿Cómo funciona la reanimación cardiopulmonar?
+¿Qué es un desfibrilador?
+¿Cómo se atiende una emergencia pediátrica?
+¿Cómo funciona el sistema de vacunación en España?
+¿Qué es la salud pública?
+¿Cómo se detecta un brote epidémico?
+¿Qué hace un epidemiólogo?
+¿Cómo se vigilan las enfermedades infecciosas?
+¿Qué diferencia hay entre epidemia y pandemia?
+¿Cómo funciona la vigilancia de la gripe?
+¿Qué es la resistencia a los antibióticos?
+¿Por qué no siempre se recetan antibióticos?
+¿Cómo se investigan las enfermedades raras?
+¿Cuánto cuesta realmente mantener un hospital?
+¿De dónde sale el dinero de la sanidad pública?
+¿Cómo se financia el Sistema Nacional de Salud?
+¿Por qué existen listas de espera?
+¿Cómo se distribuyen los recursos sanitarios entre comunidades?
+¿Qué diferencia hay entre sanidad pública, privada y concertada?
+¿Cómo se contrata a los profesionales sanitarios?
+¿Qué son las oposiciones del sistema sanitario?
+¿Cómo se forma un médico especialista en España?
+¿Qué es el MIR, el EIR y la formación sanitaria especializada?
+¿Qué es la inteligencia artificial en medicina?
+¿Puede un ordenador ayudar a detectar enfermedades?
+¿Cómo funcionan las recetas electrónicas?
+¿Qué es la interoperabilidad de la historia clínica?
+¿Cómo se organiza el transporte sanitario?
+¿Qué ocurre cuando una persona necesita atención sanitaria en otro país?
+¿Cómo funciona la atención sanitaria a domicilio?
+¿Qué es la humanización de la asistencia sanitaria?
+¿Cómo se mide la calidad de un hospital?
+¿Cómo podría ser el hospital del futuro?
