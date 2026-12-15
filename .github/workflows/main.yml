@@ -1,3 +1,4 @@
+
 name: Generar guion sanitario
 
 on:
@@ -20,6 +21,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Instalar lector de PDF
+        run: pip install pypdf
 
       - name: Generar guion
         env:
