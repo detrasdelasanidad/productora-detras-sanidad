@@ -1,0 +1,27 @@
+
+{
+  "canales_oficiales": [
+    "sanidad.gob.es",
+    "semicyuc.org",
+    "aemps.gob.es",
+    "salut.gencat.cat",
+    "who.int",
+    "isciii.es",
+    "consejogeneralenfermeria.org"
+  ],
+  "fuentes_iniciales": [
+    {
+      "tema": "¿Cómo se organiza una UCI?",
+      "nombre": "Estándares y recomendaciones de calidad y seguridad en las UCI",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/ca/areas/calidadAsistencial/excelenciaClinica/docs/UCI.pdf",
+      "tipo": "documento de referencia",
+      "advertencia": "Comprobar fecha y vigencia. No tiene carácter normativo."
+    }
+  ],
+  "reglas": {
+    "aceptar_fuentes_no_oficiales": false,
+    "inventar_referencias": false,
+    "publicar_sin_revision_humana": false
+  }
+}
