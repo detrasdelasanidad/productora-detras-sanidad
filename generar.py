@@ -452,39 +452,20 @@ def guardar(tema, guion, fuentes, consultas):
 # EJECUCIÓN
 # =========================================================
 
+
 def main():
-    print("=" * 55)
-    print("DETRÁS DE LA SANIDAD")
-    print("PRODUCTORA DOCUMENTAL AUTOMÁTICA")
-    print("=" * 55)
+    print("=" * 45)
+    print("PRUEBA DE CONEXIÓN CON GEMINI")
+    print("=" * 45)
 
-    if not os.path.exists(ARCHIVO_FUENTES):
-        raise RuntimeError("No existe fuentes.json.")
-
-    if not os.path.exists(ARCHIVO_TEMAS):
-        raise RuntimeError("No existe temas.txt.")
-
-    configuracion = cargar_json(ARCHIVO_FUENTES)
-    temas = cargar_temas()
-
-    tema = elegir_tema(temas)
-
-    print("\nTEMA SELECCIONADO:", tema)
-
-    print("\nFASE 1: INVESTIGACIÓN")
-    dossier, fuentes, consultas = investigar(
-        tema, configuracion
+    respuesta, _ = llamada_gemini(
+        "Responde únicamente: CONEXION CORRECTA"
     )
 
-    print("\nFASE 2: REDACCIÓN")
-    guion = redactar(tema, dossier, fuentes)
+    print("\nRESPUESTA DE GEMINI:")
+    print(respuesta)
 
-    print("\nFASE 3: GUARDADO")
-    guardar(tema, guion, fuentes, consultas)
-
-    print("\nPROCESO COMPLETADO.")
-    print("El documental necesita revisión humana.")
-
+    print("\nPRUEBA FINALIZADA")
 
 if __name__ == "__main__":
     main()
