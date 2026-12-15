@@ -5,6 +5,8 @@
     "semicyuc.org",
     "aemps.gob.es",
     "salut.gencat.cat",
+    "catsalut.gencat.cat",
+    "boe.es",
     "who.int",
     "isciii.es",
     "consejogeneralenfermeria.org",
@@ -13,19 +15,43 @@
   "fuentes_iniciales": [
     {
       "tema": "¿Qué ocurre cuando llegas a Urgencias?",
-      "nombre": "Unidad de Urgencias Hospitalaria",
-      "organismo": "Ministerio de Sanidad",
-      "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UUH.pdf",
-      "tipo": "documento técnico",
-      "advertencia": "Documento antiguo. Comprobar vigencia y no presentarlo como normativa actual."
+      "nombre": "Atención continuada y urgente",
+      "organismo": "CatSalut",
+      "url": "https://catsalut.gencat.cat/ca/serveis-sanitaris/urgencies-mediques/index.html",
+      "tipo": "información sanitaria oficial",
+      "advertencia": "Describe la organización de la atención urgente en Cataluña. No generalizar a otras comunidades autónomas."
     },
     {
       "tema": "¿Qué ocurre cuando llegas a Urgencias?",
-      "nombre": "Atención en Urgencias y Emergencias Sanitarias",
-      "organismo": "Comunidad de Madrid",
-      "url": "https://www.comunidad.madrid/salud/atencion-urgencias-emergencias-sanitarias",
+      "nombre": "Urgències mèdiques",
+      "organismo": "CatSalut",
+      "url": "https://catsalut.gencat.cat/ca/coneix-catsalut/acces-sistema-salut/guiadus/canals/urgencies-mediques/",
       "tipo": "información sanitaria oficial",
-      "advertencia": "Describe el funcionamiento de los servicios de la Comunidad de Madrid; no generalizar sus procedimientos a toda España."
+      "advertencia": "Fuente específica de Cataluña. Distinguir la función del 061 y del 112."
+    },
+    {
+      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
+      "nombre": "Centre d'urgències d'atenció primària (CUAP)",
+      "organismo": "CatSalut",
+      "url": "https://catsalut.gencat.cat/ca/serveis-sanitaris/urgencies-mediques/cuap/",
+      "tipo": "información sanitaria oficial",
+      "advertencia": "Los horarios y servicios pueden variar según el territorio y el centro."
+    },
+    {
+      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
+      "nombre": "Estándares y recomendaciones de calidad y seguridad en las unidades de urgencias hospitalarias",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UUH.pdf",
+      "tipo": "documento técnico",
+      "advertencia": "Documento antiguo. Comprobar fecha y vigencia. No presentarlo como normativa actual."
+    },
+    {
+      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
+      "nombre": "Ley 41/2002 de autonomía del paciente",
+      "organismo": "Boletín Oficial del Estado",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
+      "tipo": "legislación estatal",
+      "advertencia": "Comprobar el texto consolidado y las modificaciones vigentes antes de describir obligaciones legales."
     },
     {
       "tema": "¿Cómo se organiza una UCI?",
@@ -34,11 +60,22 @@
       "url": "https://www.sanidad.gob.es/ca/areas/calidadAsistencial/excelenciaClinica/docs/UCI.pdf",
       "tipo": "documento de referencia",
       "advertencia": "Comprobar fecha y vigencia. No tiene carácter normativo."
+    },
+    {
+      "tema": "¿Qué derechos tiene un paciente en España?",
+      "nombre": "Ley 41/2002 de autonomía del paciente",
+      "organismo": "Boletín Oficial del Estado",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
+      "tipo": "legislación estatal",
+      "advertencia": "Usar el texto consolidado y comprobar las modificaciones vigentes."
     }
   ],
   "reglas": {
     "aceptar_fuentes_no_oficiales": false,
     "inventar_referencias": false,
-    "publicar_sin_revision_humana": false
+    "publicar_sin_revision_humana": false,
+    "priorizar_fuentes_de_cataluna": true,
+    "distinguir_normativa_de_recomendaciones": true,
+    "indicar_fecha_de_datos_y_estadisticas": true
   }
 }
