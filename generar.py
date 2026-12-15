@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 # =========================================================
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
-MODELO = "gemini-2.5-flash"
+MODELO = "gemini-3.5-flash-lite"
 
 ARCHIVO_TEMAS = "temas.txt"
 ARCHIVO_FUENTES = "fuentes.json"
