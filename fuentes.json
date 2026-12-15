@@ -7,9 +7,26 @@
     "salut.gencat.cat",
     "who.int",
     "isciii.es",
-    "consejogeneralenfermeria.org"
+    "consejogeneralenfermeria.org",
+    "comunidad.madrid"
   ],
   "fuentes_iniciales": [
+    {
+      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
+      "nombre": "Unidad de Urgencias Hospitalaria",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UUH.pdf",
+      "tipo": "documento técnico",
+      "advertencia": "Documento antiguo. Comprobar vigencia y no presentarlo como normativa actual."
+    },
+    {
+      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
+      "nombre": "Atención en Urgencias y Emergencias Sanitarias",
+      "organismo": "Comunidad de Madrid",
+      "url": "https://www.comunidad.madrid/salud/atencion-urgencias-emergencias-sanitarias",
+      "tipo": "información sanitaria oficial",
+      "advertencia": "Describe el funcionamiento de los servicios de la Comunidad de Madrid; no generalizar sus procedimientos a toda España."
+    },
     {
       "tema": "¿Cómo se organiza una UCI?",
       "nombre": "Estándares y recomendaciones de calidad y seguridad en las UCI",
