@@ -1,334 +1,296 @@
 
 import os
 import json
-import random
+import re
+import html
+import time
 import urllib.request
-import urllib.error
-from pathlib import Path
+import urllib.parse
 from datetime import datetime, timezone
-
-# =====================================
-# CONFIGURACION
-# =====================================
+from html.parser import HTMLParser
+from urllib.parse import urlparse, parse_qs
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 MODELO = "gemini-3.5-flash-lite"
 
-ARCHIVO_TEMAS = Path("temas.txt")
-CARPETA_RESULTADOS = Path("resultados")
-
-# =====================================
-# COMPROBAR CONFIGURACION
-# =====================================
-
 if not API_KEY:
-    raise ValueError(
-        "ERROR: Falta configurar GEMINI_API_KEY "
-        "en GitHub Secrets."
+    raise RuntimeError("Falta la clave GEMINI_API_KEY.")
+
+with open("fuentes.json", "r", encoding="utf-8") as f:
+    CONFIG = json.load(f)
+
+DOMINIOS = CONFIG["canales_oficiales"]
+TEMAS = "temas.txt"
+CARPETA = "resultados"
+
+os.makedirs(CARPETA, exist_ok=True)
+
+
+class LectorHTML(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.textos = []
+        self.titulo = False
+        self.en_titulo = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self.en_titulo = True
+        if tag in ("script", "style", "nav", "footer", "header"):
+            self.titulo += 1
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.en_titulo = False
+        if tag in ("script", "style", "nav", "footer", "header"):
+            self.titulo = max(0, self.titulo - 1)
+
+    def handle_data(self, data):
+        texto = data.strip()
+        if texto and self.titulo == 0:
+            self.textos.append(texto)
+
+
+def permitido(url):
+    try:
+        host = urlparse(url).hostname or ""
+        return any(
+            host == dominio or host.endswith("." + dominio)
+            for dominio in DOMINIOS
+        )
+    except Exception:
+        return False
+
+
+def descargar(url, limite=150000):
+    peticion = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; DetrasSanidad/1.0)"}
+    )
+    with urllib.request.urlopen(peticion, timeout=20) as respuesta:
+        contenido = respuesta.read(limite)
+        tipo = respuesta.headers.get("Content-Type", "").lower()
+        final = respuesta.geturl()
+    return contenido, tipo, final
+
+
+def buscar_urls(tema):
+    consulta = urllib.parse.quote(
+        tema + " información sanitaria site:" +
+        " OR site:".join(DOMINIOS)
+    )
+    url = "https://html.duckduckgo.com/html/?q=" + consulta
+
+    try:
+        contenido, tipo, final = descargar(url, 250000)
+        pagina = contenido.decode("utf-8", errors="ignore")
+    except Exception as e:
+        print("No se pudo realizar la búsqueda:", e)
+        return []
+
+    enlaces = re.findall(
+        r'class="result__a"[^>]*href="([^"]+)"',
+        pagina
     )
 
-if not ARCHIVO_TEMAS.exists():
-    raise FileNotFoundError(
-        "ERROR: No se encuentra el archivo temas.txt"
-    )
+    resultados = []
+    for enlace in enlaces:
+        enlace = html.unescape(enlace)
+        if "uddg=" in enlace:
+            valores = parse_qs(urlparse(enlace).query)
+            enlace = valores.get("uddg", [enlace])[0]
 
-temas = [
-    linea.strip()
-    for linea in ARCHIVO_TEMAS.read_text(
-        encoding="utf-8"
-    ).splitlines()
-    if linea.strip()
-    and not linea.strip().startswith("#")
-]
+        enlace = urllib.parse.unquote(enlace)
 
-if not temas:
-    raise ValueError(
-        "ERROR: No hay temas disponibles en temas.txt"
-    )
+        if enlace.startswith("http") and permitido(enlace):
+            if enlace not in resultados:
+                resultados.append(enlace)
 
-tema = random.choice(temas)
+    return resultados[:8]
 
-print("=====================================")
-print("DETRAS DE LA SANIDAD")
-print("GENERADOR AUTOMATICO DE GUIONES")
-print("=====================================")
-print(f"Tema seleccionado: {tema}")
 
-# =====================================
-# INSTRUCCIONES EDITORIALES
-# =====================================
+def leer_fuente(url):
+    try:
+        contenido, tipo, final = descargar(url)
 
-prompt = f"""
-Actúa como periodista científico, documentalista
-y guionista especializado en el sistema sanitario español.
+        if not permitido(final):
+            return None
 
-CANAL: Detrás de la Sanidad
-TEMA: {tema}
-IDIOMA: Español de España.
-DURACIÓN: Aproximadamente 6 minutos.
-PÚBLICO: Público general y profesionales sanitarios.
+        if "pdf" in tipo or final.lower().endswith(".pdf"):
+            try:
+                from pypdf import PdfReader
+                import io
+                lector = PdfReader(io.BytesIO(contenido))
+                texto = "\n".join(
+                    pagina.extract_text() or ""
+                    for pagina in lector.pages[:15]
+                )
+            except Exception:
+                return None
+        else:
+            parser = LectorHTML()
+            parser.feed(contenido.decode("utf-8", errors="ignore"))
+            texto = " ".join(parser.textos)
 
-OBJETIVO:
+        texto = re.sub(r"\s+", " ", texto).strip()
 
-Crear un guion documental interesante, riguroso,
-claro y profesional sobre el tema seleccionado.
+        if len(texto) < 500:
+            return None
 
-El contenido debe explicar cómo funciona realmente
-la sanidad en España, evitando exageraciones.
-
-REGLAS DE RIGOR SANITARIO:
-
-1. No inventes estadísticas, porcentajes,
-fechas, leyes, estudios ni resultados científicos.
-
-2. No inventes nombres de documentos,
-autores, publicaciones ni enlaces web.
-
-3. No presentes como universal un procedimiento
-que puede variar entre hospitales o comunidades autónomas.
-
-4. Diferencia claramente entre normativa,
-recomendaciones profesionales y prácticas habituales.
-
-5. Si no estás seguro de un dato, indica:
-[PENDIENTE DE VERIFICACIÓN].
-
-6. No inventes testimonios ni casos clínicos reales.
-
-7. No des instrucciones médicas individualizadas,
-dosis ni consejos de automedicación.
-
-8. Utiliza un lenguaje natural, preciso y comprensible.
-
-9. No presentes las sugerencias de fuentes como
-si ya hubieran sido consultadas.
-
-ESTRUCTURA OBLIGATORIA:
-
-1. TÍTULO:
-Un título atractivo, claro y sin sensacionalismo.
-
-2. INTRODUCCIÓN:
-Un gancho que despierte curiosidad.
-
-3. DESARROLLO:
-Divide el contenido en escenas con tiempos aproximados.
-
-4. VOZ EN OFF:
-Narración natural, fluida y profesional.
-Evita frases repetitivas y listas interminables.
-
-5. INDICACIONES VISUALES:
-Describe qué imágenes, planos, gráficos
-y transiciones acompañarían cada escena.
-
-6. CONCLUSIÓN:
-Resume lo más importante.
-
-7. CIERRE:
-Invita a dar me gusta, compartir y suscribirse
-a Detrás de la Sanidad.
-
-8. REVISIÓN EDITORIAL:
-Incluye una lista de afirmaciones que requieren
-comprobación antes de publicar.
-
-9. FUENTES PARA CONSULTAR:
-Sugiere instituciones oficiales y documentos
-que podrían ayudar a verificar el contenido.
-No inventes títulos ni enlaces.
-
-FUENTES PRIORITARIAS PARA CONSULTAR:
-
-- Ministerio de Sanidad de España.
-- Agencia Española de Medicamentos y Productos Sanitarios.
-- Organización Mundial de la Salud.
-- Servicio de Salud de cada comunidad autónoma.
-- Departament de Salut de Catalunya.
-- Instituto para el Uso Seguro de los Medicamentos.
-- Sociedad Española de Farmacia Hospitalaria.
-- Consejo General de Enfermería.
-- Publicaciones científicas revisadas por pares.
-
-IMPORTANTE:
-
-No afirmes que has consultado fuentes externas.
-No inventes referencias bibliográficas.
-No rellenes lagunas de información con suposiciones.
-
-El resultado debe parecer un documental sanitario
-profesional, no un texto genérico generado por IA.
-"""
-
-# =====================================
-# CONEXION CON GEMINI
-# =====================================
-
-url = (
-    "https://generativelanguage.googleapis.com/v1beta/"
-    f"models/{MODELO}:generateContent"
-)
-
-datos = {
-    "contents": [
-        {
-            "role": "user",
-            "parts": [
-                {
-                    "text": prompt
-                }
-            ]
+        return {
+            "url": final,
+            "dominio": urlparse(final).hostname,
+            "texto": texto[:9000]
         }
-    ],
-    "generationConfig": {
-        "maxOutputTokens": 8192
-    }
-}
 
-peticion = urllib.request.Request(
-    url,
-    data=json.dumps(datos).encode("utf-8"),
-    headers={
-        "Content-Type": "application/json",
-        "x-goog-api-key": API_KEY
-    },
-    method="POST"
-)
+    except Exception as e:
+        print("No se pudo leer", url, e)
+        return None
 
-# =====================================
-# GENERAR EL GUION
-# =====================================
 
-try:
+def investigar(tema):
+    urls = buscar_urls(tema)
+    fuentes = []
 
-    print("Conectando con Gemini...")
+    for url in urls:
+        fuente = leer_fuente(url)
+        if fuente:
+            fuentes.append(fuente)
 
-    with urllib.request.urlopen(
-        peticion,
-        timeout=180
-    ) as respuesta:
+        if len(fuentes) >= 5:
+            break
 
-        resultado = json.loads(
-            respuesta.read().decode("utf-8")
+        time.sleep(1)
+
+    return fuentes
+
+
+def generar_guion(tema, fuentes):
+    bloques = []
+
+    for i, fuente in enumerate(fuentes, 1):
+        bloques.append(
+            f"[F{i}] URL: {fuente['url']}\n"
+            f"DOMINIO: {fuente['dominio']}\n"
+            f"CONTENIDO CONSULTADO:\n{fuente['texto']}"
         )
 
-    candidatos = resultado.get("candidates", [])
+    investigacion = "\n\n".join(bloques)
 
-    if not candidatos:
-        raise ValueError(
-            "Gemini no ha generado ningún resultado. "
-            "Comprueba los límites de la API."
-        )
-
-    candidato = candidatos[0]
-
-    partes = candidato.get(
-        "content", {}
-    ).get("parts", [])
-
-    guion = "\n".join(
-        parte["text"]
-        for parte in partes
-        if "text" in parte
-    )
-
-    if not guion.strip():
-        raise ValueError(
-            "El guion está vacío o la respuesta ha sido bloqueada."
-        )
-
-    # =================================
-    # CREAR ARCHIVO
-    # =================================
-
-    CARPETA_RESULTADOS.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    fecha = datetime.now(
-        timezone.utc
-    ).strftime("%Y%m%d_%H%M%S")
-
-    nombre_archivo = (
-        f"guion_{fecha}.txt"
-    )
-
-    salida = (
-        CARPETA_RESULTADOS / nombre_archivo
-    )
-
-    contenido = f"""
-DETRAS DE LA SANIDAD
-=====================================
+    prompt = f"""
+Eres guionista y documentalista especializado en el sistema
+sanitario español.
 
 TEMA: {tema}
-FECHA DE GENERACION: {fecha}
-MODELO: {MODELO}
 
-=====================================
-GUION DOCUMENTAL
-=====================================
+FUENTES QUE SE HAN DESCARGADO Y CONSULTADO:
+{investigacion}
 
-{guion}
+REGLAS OBLIGATORIAS:
 
-=====================================
-AVISO DE VERIFICACION EDITORIAL
-=====================================
+1. Utiliza únicamente información respaldada por las fuentes.
+2. No inventes estadísticas, leyes, protocolos, cifras ni referencias.
+3. No presentes recomendaciones como obligaciones legales.
+4. Diferencia entre normativa, recomendaciones y prácticas habituales.
+5. Si las fuentes no permiten confirmar algo, escribe:
+   [PENDIENTE DE VERIFICACIÓN].
+6. Coloca referencias [F1], [F2], etc. junto a las afirmaciones
+   que respalden.
+7. No afirmes que has consultado documentos que no aparecen arriba.
+8. Explica las particularidades del sistema sanitario español.
+9. Usa lenguaje claro, riguroso y natural.
+10. No inventes testimonios ni casos reales.
 
-Este guion es un borrador generado mediante IA.
+ESTRUCTURA DEL DOCUMENTAL:
 
-Las afirmaciones sanitarias, estadísticas,
-fechas, leyes y procedimientos deben comprobarse
-con fuentes oficiales antes de publicar.
+- Título atractivo y preciso.
+- Introducción con gancho.
+- Desarrollo por apartados.
+- Explicación detallada y rigurosa.
+- Ejemplos ilustrativos, identificados como ejemplos.
+- Conclusión.
+- Lista final de fuentes utilizadas con sus enlaces.
 
-Las fuentes sugeridas en el guion no implican
-que hayan sido consultadas ni verificadas.
+Duración aproximada: 5-8 minutos.
+Idioma: español de España.
 
-No publicar sin revisión editorial humana.
+Entrega un guion documental completo, no un esquema.
 """
 
-    salida.write_text(
-        contenido,
-        encoding="utf-8"
+    datos = {
+        "contents": [{
+            "parts": [{"text": prompt}]
+        }],
+        "generationConfig": {
+            "temperature": 0.3,
+            "maxOutputTokens": 7000
+        }
+    }
+
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        + MODELO + ":generateContent?key=" + API_KEY
     )
 
-    # =================================
-    # INFORMACION FINAL
-    # =================================
-
-    print("")
-    print("=====================================")
-    print("GUION GENERADO CORRECTAMENTE")
-    print("=====================================")
-    print(f"Tema: {tema}")
-    print(f"Archivo: {salida}")
-    print("Estado: Pendiente de revisión humana")
-    print("")
-
-except urllib.error.HTTPError as error:
-
-    detalle = error.read().decode(
-        "utf-8",
-        errors="replace"
+    peticion = urllib.request.Request(
+        url,
+        data=json.dumps(datos).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
     )
 
-    print("ERROR DE GEMINI")
-    print(f"Codigo HTTP: {error.code}")
-    print(detalle)
+    with urllib.request.urlopen(peticion, timeout=120) as respuesta:
+        resultado = json.loads(respuesta.read().decode("utf-8"))
 
-    raise
+    return resultado["candidates"][0]["content"]["parts"][0]["text"]
 
-except urllib.error.URLError as error:
 
-    print("ERROR DE CONEXION")
-    print(str(error))
+def main():
+    with open(TEMAS, "r", encoding="utf-8") as f:
+        temas = [line.strip() for line in f if line.strip()]
 
-    raise
+    if not temas:
+        raise RuntimeError("No hay temas en temas.txt.")
 
-except Exception as error:
+    tema = temas[0]
 
-    print("ERROR AL GENERAR EL GUION")
-    print(str(error))
+    print("Tema seleccionado:", tema)
+    print("Buscando fuentes oficiales...")
 
-    raise
+    fuentes = investigar(tema)
+
+    if len(fuentes) < 2:
+        raise RuntimeError(
+            "No se han podido consultar al menos dos fuentes válidas. "
+            "No se generará un guion sin investigación suficiente."
+        )
+
+    print("Fuentes consultadas:", len(fuentes))
+    guion = generar_guion(tema, fuentes)
+
+    fecha = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    ruta = os.path.join(CARPETA, f"guion_{fecha}.txt")
+
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write("DETRÁS DE LA SANIDAD\n")
+        f.write("=" * 50 + "\n\n")
+        f.write("TEMA: " + tema + "\n")
+        f.write("FECHA UTC: " + fecha + "\n\n")
+        f.write("GUION DOCUMENTAL\n")
+        f.write("=" * 50 + "\n\n")
+        f.write(guion)
+        f.write("\n\nFUENTES DESCARGADAS\n")
+        f.write("=" * 50 + "\n")
+
+        for i, fuente in enumerate(fuentes, 1):
+            f.write(f"\n[F{i}] {fuente['url']}\n")
+
+        f.write(
+            "\n\nIMPORTANTE: requiere revisión humana antes de publicarse.\n"
+        )
+
+    print("Guion guardado:", ruta)
+
+
+if __name__ == "__main__":
+    main()
