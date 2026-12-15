@@ -215,7 +215,31 @@
       "organismo": "Ministerio de Sanidad",
       "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UUH.pdf",
       "tipo": "documento técnico",
-      "advertencia": "Comprobar fecha y vigencia."
+      "advertencia": "Comprobar fecha y vigencia. No presentarlo como normativa."
+    },
+    {
+      "tema": "¿Cómo funciona el triaje hospitalario?",
+      "nombre": "Estándares y recomendaciones de calidad y seguridad en las unidades de urgencias hospitalarias. Apartado 5.3.1: Triaje o clasificación del paciente",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UUH.pdf",
+      "tipo": "documento técnico oficial",
+      "advertencia": "Documento técnico. Comprobar fecha y vigencia. No presentarlo como normativa."
+    },
+    {
+      "tema": "¿Cómo funciona el triaje hospitalario?",
+      "nombre": "Guía de práctica clínica sobre evaluación y manejo de la conducta suicida. Apartado 6.1: La clasificación de pacientes (triaje) en los servicios de urgencias",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/docs/GPC_Conducta_Suicida.pdf",
+      "tipo": "guía de práctica clínica oficial",
+      "advertencia": "Utilizar únicamente el apartado específico sobre clasificación y triaje. La guía trata principalmente sobre conducta suicida y no debe presentarse como una guía general completa de triaje."
+    },
+    {
+      "tema": "¿Cómo funciona el triaje hospitalario?",
+      "nombre": "Plan de actuación ante las urgencias y emergencias: ejes estratégicos de CatSalut",
+      "organismo": "CatSalut",
+      "url": "https://catsalut.gencat.cat/ca/serveis-sanitaris/urgencies-mediques/planuc/eixos-estrategics/",
+      "tipo": "plan estratégico sanitario oficial",
+      "advertencia": "Información específica de Cataluña. Incluye la homogeneización del triaje hospitalario."
     },
     {
       "tema": "¿Cómo se organiza una UCI?",
