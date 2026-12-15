@@ -10,6 +10,7 @@ from io import BytesIO
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 from pypdf import PdfReader
 
@@ -199,9 +200,9 @@ def relevancia_documento(tema, texto, titulo=""):
 
 def buscar_fuentes_automaticas(tema, configuracion, urls_existentes):
     """
-    Localiza páginas oficiales relacionadas con el episodio.
-    Los resultados del buscador nunca se aceptan sin validar dominio,
-    descarga, extracción de texto y relación temática.
+    Busca en dos motores públicos y acepta únicamente enlaces https
+    alojados en dominios oficiales autorizados. Cada página se descarga
+    y se evalúa después; el título del buscador nunca se toma como prueba.
     """
     dominios = configuracion.get("canales_oficiales", [])
     if not dominios:
@@ -209,89 +210,89 @@ def buscar_fuentes_automaticas(tema, configuracion, urls_existentes):
 
     resultados = []
     vistos = set(urls_existentes)
-    grupos = [dominios[i:i + 6] for i in range(0, len(dominios), 6)]
+    grupos = [dominios[i:i + 5] for i in range(0, len(dominios), 5)]
+
+    def registrar(enlace, titulo):
+        enlace = urllib.parse.urldefrag(enlace.strip())[0]
+        partes = urllib.parse.urlparse(enlace)
+        if partes.scheme != "https" or not dominio_autorizado(enlace, dominios):
+            return
+        if enlace in vistos or not partes.path or len(partes.path.strip("/")) < 2:
+            return
+
+        vistos.add(enlace)
+        host = (partes.hostname or "").lower()
+        organismo = next(
+            (d for d in dominios if host == d or host.endswith("." + d)),
+            host
+        )
+        resultados.append({
+            "tema": tema,
+            "nombre": (titulo or "Documento oficial localizado automáticamente")[:220],
+            "organismo": organismo,
+            "url": enlace,
+            "tipo": "página oficial localizada automáticamente",
+            "advertencia": (
+                "Localizada automáticamente. Dominio, descarga, legibilidad "
+                "y relación temática pendientes de validación."
+            ),
+            "origen": "busqueda_automatica"
+        })
 
     for grupo in grupos:
-        consulta = '"' + tema.replace('"', " ") + '" (' + " OR ".join(
+        consulta = '"' + tema.replace('"', " ") + '" ' + " ".join(
             "site:" + dominio for dominio in grupo
-        ) + ")"
-        url_busqueda = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode(
-            {"q": consulta, "kl": "es-es"}
-        )
-        peticion = urllib.request.Request(
-            url_busqueda,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "text/html,application/xhtml+xml"
-            }
         )
 
+        # Motor 1: DuckDuckGo HTML.
         try:
-            with urllib.request.urlopen(peticion, timeout=25) as respuesta:
-                html = respuesta.read(2 * 1024 * 1024).decode(
-                    "utf-8", errors="replace"
-                )
+            url_ddg = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode(
+                {"q": consulta, "kl": "es-es"}
+            )
+            req = urllib.request.Request(
+                url_ddg,
+                headers={"User-Agent": USER_AGENT, "Accept": "text/html"}
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                pagina = resp.read(1500000).decode("utf-8", errors="replace")
             parser = ParserResultadosBusqueda()
-            parser.feed(html)
+            parser.feed(pagina)
 
             for item in parser.resultados:
-                enlace = item.get("url", "").strip()
-                if not enlace:
-                    continue
-
-                if enlace.startswith("//"):
-                    enlace = "https:" + enlace
-
+                enlace = item.get("url", "")
                 partes = urllib.parse.urlparse(enlace)
                 parametros = urllib.parse.parse_qs(partes.query)
                 if "uddg" in parametros:
                     enlace = parametros["uddg"][0]
-
-                enlace = urllib.parse.urldefrag(enlace)[0]
-                partes = urllib.parse.urlparse(enlace)
-
-                if partes.scheme != "https" or not dominio_autorizado(enlace, dominios):
-                    continue
-
-                if enlace in vistos:
-                    continue
-
-                # Evitar que una portada genérica se contabilice como fuente.
-                ruta = partes.path.strip("/")
-                if not ruta or len(ruta) < 3:
-                    continue
-
-                vistos.add(enlace)
-                host = (partes.hostname or "").lower()
-                organismo = host
-                for dominio in dominios:
-                    if host == dominio or host.endswith("." + dominio):
-                        organismo = dominio
-                        break
-
-                titulo = item.get("titulo") or "Documento oficial localizado automáticamente"
-                resultados.append({
-                    "tema": tema,
-                    "nombre": titulo[:220],
-                    "organismo": organismo,
-                    "url": enlace,
-                    "tipo": "página oficial localizada automáticamente",
-                    "advertencia": (
-                        "Resultado localizado automáticamente. Se ha comprobado "
-                        "el dominio y se verificará el contenido antes de usarlo."
-                    ),
-                    "origen": "busqueda_automatica"
-                })
-
-                if len(resultados) >= MAXIMO_FUENTES * 2:
-                    break
-
+                registrar(enlace, item.get("titulo", ""))
         except Exception as error:
-            print("No se pudo consultar un grupo de dominios oficiales:", error)
+            print("DuckDuckGo no disponible para este grupo:", str(error)[:180])
+
+        # Motor 2: Bing RSS, como respaldo independiente.
+        if len(resultados) < MINIMO_FUENTES:
+            try:
+                url_bing = "https://www.bing.com/search?" + urllib.parse.urlencode({
+                    "q": consulta,
+                    "format": "rss",
+                    "setlang": "es"
+                })
+                req = urllib.request.Request(
+                    url_bing,
+                    headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml"}
+                )
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    xml = resp.read(1500000)
+                raiz = ET.fromstring(xml)
+                for item in raiz.findall(".//item"):
+                    enlace = (item.findtext("link") or "").strip()
+                    titulo = (item.findtext("title") or "").strip()
+                    registrar(enlace, titulo)
+            except Exception as error:
+                print("Bing RSS no disponible para este grupo:", str(error)[:180])
 
         if len(resultados) >= MAXIMO_FUENTES * 2:
             break
-        time.sleep(1)
+        time.sleep(0.5)
 
     print("Resultados oficiales candidatos localizados:", len(resultados))
     return resultados[:MAXIMO_FUENTES]
@@ -495,10 +496,10 @@ def descargar_fuentes(tema, configuracion):
     print(f"Fuentes específicas registradas: {len(fuentes)}")
 
     if len(fuentes) < MINIMO_FUENTES:
-        raise RuntimeError(
-            "Este episodio no tiene suficientes fuentes específicas "
-            "registradas. No se utilizarán páginas generales para "
-            "simular una investigación."
+        print(
+            "La búsqueda no ha encontrado suficientes candidatos oficiales. "
+            "Se probará la descarga de los disponibles y se informará si "
+            "la investigación sigue siendo insuficiente."
         )
 
     documentos = []
