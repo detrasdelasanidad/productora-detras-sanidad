@@ -2,64 +2,228 @@
 {
   "canales_oficiales": [
     "sanidad.gob.es",
-    "semicyuc.org",
+    "dana.sanidad.gob.es",
+    "boe.es",
     "aemps.gob.es",
     "salut.gencat.cat",
     "catsalut.gencat.cat",
-    "boe.es",
-    "who.int",
+    "sem.gencat.cat",
+    "semicyuc.org",
+    "ont.es",
     "isciii.es",
+    "ine.es",
+    "who.int",
+    "ecdc.europa.eu",
+    "ema.europa.eu",
     "consejogeneralenfermeria.org",
-    "comunidad.madrid"
+    "cgcom.es",
+    "mscbs.gob.es"
+  ],
+  "fuentes_generales": [
+    {
+      "nombre": "Informe Anual del Sistema Nacional de Salud",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/tablasEstadisticas/InfAnSNS.htm",
+      "temas": [
+        "organización sanitaria",
+        "hospitales",
+        "atención primaria",
+        "urgencias",
+        "profesionales",
+        "gasto sanitario",
+        "estadísticas"
+      ]
+    },
+    {
+      "nombre": "Sanidad en datos",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/estadEstudios/",
+      "temas": [
+        "indicadores sanitarios",
+        "estadísticas",
+        "actividad asistencial",
+        "salud pública"
+      ]
+    },
+    {
+      "nombre": "Banco de datos del Sistema Nacional de Salud",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/estadEstudios/",
+      "temas": [
+        "datos sanitarios",
+        "indicadores",
+        "comparaciones territoriales"
+      ]
+    },
+    {
+      "nombre": "Agencia Española de Medicamentos y Productos Sanitarios",
+      "organismo": "AEMPS",
+      "url": "https://www.aemps.gob.es/",
+      "temas": [
+        "medicamentos",
+        "vacunas",
+        "farmacovigilancia",
+        "alertas sanitarias",
+        "productos sanitarios"
+      ]
+    },
+    {
+      "nombre": "Organización Nacional de Trasplantes",
+      "organismo": "ONT",
+      "url": "https://www.ont.es/",
+      "temas": [
+        "donación",
+        "trasplantes",
+        "listas de espera",
+        "muerte encefálica"
+      ]
+    },
+    {
+      "nombre": "Instituto de Salud Carlos III",
+      "organismo": "ISCIII",
+      "url": "https://www.isciii.es/",
+      "temas": [
+        "investigación",
+        "epidemiología",
+        "enfermedades",
+        "salud pública"
+      ]
+    },
+    {
+      "nombre": "Instituto Nacional de Estadística",
+      "organismo": "INE",
+      "url": "https://www.ine.es/",
+      "temas": [
+        "población",
+        "mortalidad",
+        "nacimientos",
+        "esperanza de vida"
+      ]
+    },
+    {
+      "nombre": "CatSalut",
+      "organismo": "Servei Català de la Salut",
+      "url": "https://catsalut.gencat.cat/",
+      "temas": [
+        "sanidad catalana",
+        "atención primaria",
+        "urgencias",
+        "CUAP",
+        "derechos de pacientes"
+      ]
+    },
+    {
+      "nombre": "Departament de Salut",
+      "organismo": "Generalitat de Catalunya",
+      "url": "https://salut.gencat.cat/",
+      "temas": [
+        "salud pública",
+        "vacunación",
+        "programas sanitarios",
+        "organización sanitaria"
+      ]
+    },
+    {
+      "nombre": "Sistema d'Emergències Mèdiques",
+      "organismo": "SEM",
+      "url": "https://sem.gencat.cat/",
+      "temas": [
+        "061",
+        "emergencias",
+        "ambulancias",
+        "transporte sanitario",
+        "atención extrahospitalaria"
+      ]
+    },
+    {
+      "nombre": "Organización Mundial de la Salud",
+      "organismo": "OMS",
+      "url": "https://www.who.int/",
+      "temas": [
+        "salud pública",
+        "enfermedades",
+        "vacunas",
+        "seguridad del paciente",
+        "investigación"
+      ]
+    },
+    {
+      "nombre": "Centro Europeo para la Prevención y el Control de las Enfermedades",
+      "organismo": "ECDC",
+      "url": "https://www.ecdc.europa.eu/",
+      "temas": [
+        "epidemiología",
+        "brotes",
+        "enfermedades infecciosas",
+        "vigilancia epidemiológica"
+      ]
+    },
+    {
+      "nombre": "Agencia Europea de Medicamentos",
+      "organismo": "EMA",
+      "url": "https://www.ema.europa.eu/",
+      "temas": [
+        "autorización de medicamentos",
+        "seguridad farmacológica",
+        "medicamentos europeos"
+      ]
+    },
+    {
+      "nombre": "Boletín Oficial del Estado",
+      "organismo": "BOE",
+      "url": "https://www.boe.es/",
+      "temas": [
+        "legislación",
+        "derechos del paciente",
+        "profesiones sanitarias",
+        "normativa"
+      ]
+    },
+    {
+      "nombre": "Consejo General de Enfermería",
+      "organismo": "CGE",
+      "url": "https://www.consejogeneralenfermeria.org/",
+      "temas": [
+        "enfermería",
+        "profesiones sanitarias",
+        "cuidados"
+      ]
+    },
+    {
+      "nombre": "Consejo General de Colegios Oficiales de Médicos",
+      "organismo": "CGCOM",
+      "url": "https://www.cgcom.es/",
+      "temas": [
+        "profesión médica",
+        "ética médica",
+        "deontología"
+      ]
+    }
   ],
   "fuentes_iniciales": [
     {
-      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
+      "tema": "¿Qué ocurre realmente cuando llegas a Urgencias?",
       "nombre": "Atención continuada y urgente",
       "organismo": "CatSalut",
       "url": "https://catsalut.gencat.cat/ca/serveis-sanitaris/urgencies-mediques/index.html",
       "tipo": "información sanitaria oficial",
-      "advertencia": "Describe la organización de la atención urgente en Cataluña. No generalizar a otras comunidades autónomas."
+      "advertencia": "Información específica de Cataluña."
     },
     {
-      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
-      "nombre": "Urgències mèdiques",
-      "organismo": "CatSalut",
-      "url": "https://catsalut.gencat.cat/ca/coneix-catsalut/acces-sistema-salut/guiadus/canals/urgencies-mediques/",
-      "tipo": "información sanitaria oficial",
-      "advertencia": "Fuente específica de Cataluña. Distinguir la función del 061 y del 112."
-    },
-    {
-      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
-      "nombre": "Centre d'urgències d'atenció primària (CUAP)",
-      "organismo": "CatSalut",
-      "url": "https://catsalut.gencat.cat/ca/serveis-sanitaris/urgencies-mediques/cuap/",
-      "tipo": "información sanitaria oficial",
-      "advertencia": "Los horarios y servicios pueden variar según el territorio y el centro."
-    },
-    {
-      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
+      "tema": "¿Qué ocurre realmente cuando llegas a Urgencias?",
       "nombre": "Estándares y recomendaciones de calidad y seguridad en las unidades de urgencias hospitalarias",
       "organismo": "Ministerio de Sanidad",
       "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UUH.pdf",
       "tipo": "documento técnico",
-      "advertencia": "Documento antiguo. Comprobar fecha y vigencia. No presentarlo como normativa actual."
-    },
-    {
-      "tema": "¿Qué ocurre cuando llegas a Urgencias?",
-      "nombre": "Ley 41/2002 de autonomía del paciente",
-      "organismo": "Boletín Oficial del Estado",
-      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
-      "tipo": "legislación estatal",
-      "advertencia": "Comprobar el texto consolidado y las modificaciones vigentes antes de describir obligaciones legales."
+      "advertencia": "Comprobar fecha y vigencia."
     },
     {
       "tema": "¿Cómo se organiza una UCI?",
       "nombre": "Estándares y recomendaciones de calidad y seguridad en las UCI",
       "organismo": "Ministerio de Sanidad",
       "url": "https://www.sanidad.gob.es/ca/areas/calidadAsistencial/excelenciaClinica/docs/UCI.pdf",
-      "tipo": "documento de referencia",
-      "advertencia": "Comprobar fecha y vigencia. No tiene carácter normativo."
+      "tipo": "documento técnico",
+      "advertencia": "No presentarlo como normativa."
     },
     {
       "tema": "¿Qué derechos tiene un paciente en España?",
@@ -67,7 +231,7 @@
       "organismo": "Boletín Oficial del Estado",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
       "tipo": "legislación estatal",
-      "advertencia": "Usar el texto consolidado y comprobar las modificaciones vigentes."
+      "advertencia": "Consultar siempre el texto consolidado."
     }
   ],
   "reglas": {
@@ -76,6 +240,12 @@
     "publicar_sin_revision_humana": false,
     "priorizar_fuentes_de_cataluna": true,
     "distinguir_normativa_de_recomendaciones": true,
-    "indicar_fecha_de_datos_y_estadisticas": true
+    "indicar_fecha_de_datos_y_estadisticas": true,
+    "comprobar_que_las_urls_funcionan": true,
+    "exigir_fuentes_especificas_para_cada_episodio": true,
+    "no_generalizar_datos_de_una_comunidad_a_toda_espana": true,
+    "no_utilizar_documentos_antiguos_como_normativa_vigente": true,
+    "conservar_referencias_y_citas": true,
+    "revisar_afirmaciones_medicas": true
   }
 }
