@@ -149,6 +149,154 @@ def dominio_autorizado(url, dominios):
         return False
 
 
+class ParserResultadosBusqueda(HTMLParser):
+    """Extrae únicamente los enlaces de resultados del buscador."""
+
+    def __init__(self):
+        super().__init__()
+        self.resultados = []
+        self.actual = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a":
+            atributos = dict(attrs)
+            clases = atributos.get("class", "")
+            if "result__a" in clases.split():
+                self.actual = {"url": atributos.get("href", ""), "titulo": []}
+
+    def handle_data(self, data):
+        if self.actual is not None:
+            texto = data.strip()
+            if texto:
+                self.actual["titulo"].append(texto)
+
+    def handle_endtag(self, tag):
+        if tag.lower() == "a" and self.actual is not None:
+            self.actual["titulo"] = " ".join(self.actual["titulo"]).strip()
+            self.resultados.append(self.actual)
+            self.actual = None
+
+
+def palabras_clave(texto):
+    palabras = set(re.findall(r"[a-záéíóúüñ]{3,}", texto.casefold()))
+    ignorar = {
+        "que", "como", "cuando", "donde", "para", "por", "una", "uno",
+        "unos", "unas", "del", "las", "los", "con", "sin", "entre",
+        "sobre", "realmente", "ocurre", "funciona", "hacer", "hace",
+        "hay", "qué", "cual", "cuales", "desde", "hasta", "cada",
+        "este", "esta", "estos", "estas", "sistema", "sanitario"
+    }
+    return palabras - ignorar
+
+
+def relevancia_documento(tema, texto, titulo=""):
+    claves = palabras_clave(tema)
+    if not claves:
+        return 0
+    contenido = palabras_clave((titulo or "") + " " + (texto or "")[:12000])
+    return len(claves.intersection(contenido))
+
+
+def buscar_fuentes_automaticas(tema, configuracion, urls_existentes):
+    """
+    Localiza páginas oficiales relacionadas con el episodio.
+    Los resultados del buscador nunca se aceptan sin validar dominio,
+    descarga, extracción de texto y relación temática.
+    """
+    dominios = configuracion.get("canales_oficiales", [])
+    if not dominios:
+        return []
+
+    resultados = []
+    vistos = set(urls_existentes)
+    grupos = [dominios[i:i + 6] for i in range(0, len(dominios), 6)]
+
+    for grupo in grupos:
+        consulta = '"' + tema.replace('"', " ") + '" (' + " OR ".join(
+            "site:" + dominio for dominio in grupo
+        ) + ")"
+        url_busqueda = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode(
+            {"q": consulta, "kl": "es-es"}
+        )
+        peticion = urllib.request.Request(
+            url_busqueda,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml"
+            }
+        )
+
+        try:
+            with urllib.request.urlopen(peticion, timeout=25) as respuesta:
+                html = respuesta.read(2 * 1024 * 1024).decode(
+                    "utf-8", errors="replace"
+                )
+            parser = ParserResultadosBusqueda()
+            parser.feed(html)
+
+            for item in parser.resultados:
+                enlace = item.get("url", "").strip()
+                if not enlace:
+                    continue
+
+                if enlace.startswith("//"):
+                    enlace = "https:" + enlace
+
+                partes = urllib.parse.urlparse(enlace)
+                parametros = urllib.parse.parse_qs(partes.query)
+                if "uddg" in parametros:
+                    enlace = parametros["uddg"][0]
+
+                enlace = urllib.parse.urldefrag(enlace)[0]
+                partes = urllib.parse.urlparse(enlace)
+
+                if partes.scheme != "https" or not dominio_autorizado(enlace, dominios):
+                    continue
+
+                if enlace in vistos:
+                    continue
+
+                # Evitar que una portada genérica se contabilice como fuente.
+                ruta = partes.path.strip("/")
+                if not ruta or len(ruta) < 3:
+                    continue
+
+                vistos.add(enlace)
+                host = (partes.hostname or "").lower()
+                organismo = host
+                for dominio in dominios:
+                    if host == dominio or host.endswith("." + dominio):
+                        organismo = dominio
+                        break
+
+                titulo = item.get("titulo") or "Documento oficial localizado automáticamente"
+                resultados.append({
+                    "tema": tema,
+                    "nombre": titulo[:220],
+                    "organismo": organismo,
+                    "url": enlace,
+                    "tipo": "página oficial localizada automáticamente",
+                    "advertencia": (
+                        "Resultado localizado automáticamente. Se ha comprobado "
+                        "el dominio y se verificará el contenido antes de usarlo."
+                    ),
+                    "origen": "busqueda_automatica"
+                })
+
+                if len(resultados) >= MAXIMO_FUENTES * 2:
+                    break
+
+        except Exception as error:
+            print("No se pudo consultar un grupo de dominios oficiales:", error)
+
+        if len(resultados) >= MAXIMO_FUENTES * 2:
+            break
+        time.sleep(1)
+
+    print("Resultados oficiales candidatos localizados:", len(resultados))
+    return resultados[:MAXIMO_FUENTES]
+
+
 def obtener_fuentes_especificas(tema, configuracion):
     dominios = configuracion.get("canales_oficiales", [])
     registradas = configuracion.get("fuentes_iniciales", [])
@@ -175,18 +323,52 @@ def obtener_fuentes_especificas(tema, configuracion):
 
         resultado.append(fuente)
 
-    # Eliminar URL duplicadas.
     unicas = []
     urls_vistas = set()
 
     for fuente in resultado:
         url = fuente["url"]
-
         if url not in urls_vistas:
             urls_vistas.add(url)
             unicas.append(fuente)
 
+    if len(unicas) < MINIMO_FUENTES:
+        print(
+            "Fuentes manuales insuficientes. Se activa la búsqueda "
+            "automática en los dominios oficiales autorizados."
+        )
+        automaticas = buscar_fuentes_automaticas(
+            tema, configuracion, urls_vistas
+        )
+        unicas.extend(automaticas)
+
     return unicas[:MAXIMO_FUENTES]
+
+
+def guardar_fuentes_verificadas(tema, documentos):
+    """Guarda en fuentes.json las fuentes automáticas que sí se pudieron leer."""
+    configuracion = cargar_json(ARCHIVO_FUENTES)
+    registradas = configuracion.setdefault("fuentes_iniciales", [])
+    urls = {f.get("url") for f in registradas}
+
+    for documento in documentos:
+        url = documento.get("url")
+        if not url or url in urls:
+            continue
+        registradas.append({
+            "tema": tema,
+            "nombre": documento["nombre"],
+            "organismo": documento["organismo"],
+            "url": url,
+            "tipo": documento["tipo"],
+            "advertencia": documento["advertencia"]
+        })
+        urls.add(url)
+
+    ARCHIVO_FUENTES.write_text(
+        json.dumps(configuracion, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8"
+    )
 
 
 # ============================================================
@@ -359,6 +541,16 @@ def descargar_fuentes(tema, configuracion):
                     "suficiente texto legible."
                 )
 
+            if fuente.get("origen") == "busqueda_automatica":
+                coincidencias = relevancia_documento(
+                    tema, texto, fuente.get("nombre", "")
+                )
+                if coincidencias < 1:
+                    raise RuntimeError(
+                        "El contenido descargado no presenta relación "
+                        "suficiente con el tema del episodio."
+                    )
+
             documento = {
                 "referencia": f"F{len(documentos) + 1}",
                 "nombre": fuente["nombre"],
@@ -388,6 +580,9 @@ def descargar_fuentes(tema, configuracion):
             f"Se necesitan al menos {MINIMO_FUENTES}. "
             "No se generará un guion con investigación insuficiente."
         )
+
+    # Persistir solo fuentes que han superado descarga y lectura.
+    guardar_fuentes_verificadas(tema, documentos)
 
     return documentos
 
