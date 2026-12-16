@@ -626,11 +626,11 @@ def descargar_fuentes(tema, configuracion):
                     "suficiente texto legible."
                 )
 
-            if fuente.get("origen") == "busqueda_automatica":
+            if fuente.get("origen") in ("busqueda_automatica", "gemini_candidato"):
                 coincidencias = relevancia_documento(
                     tema, texto, fuente.get("nombre", "")
                 )
-                if coincidencias < 1:
+                if coincidencias < 2:
                     raise RuntimeError(
                         "El contenido descargado no presenta relación "
                         "suficiente con el tema del episodio."
