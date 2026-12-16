@@ -669,7 +669,8 @@ DOSSIER DOCUMENTAL:
 FUENTES AUTORIZADAS:
 {lista}
 
-Duración objetivo: 5-8 minutos, unas 700-1000 palabras narradas.
+Duración objetivo: 5-8 minutos. LONGITUD OBLIGATORIA: entre 750 y 900
+palabras narradas. No superes nunca las 1000 palabras.
 Español de España. Tono natural, riguroso, claro y atractivo.
 Incluye título, introducción con gancho, desarrollo ordenado,
 ejemplos hipotéticos claramente identificados si ayudan, diferencias
@@ -694,6 +695,38 @@ def contar_palabras(texto):
     texto = re.sub(r"\[F\d+\]", "", texto)
     texto = re.sub(r"\[[^\]]{1,120}\]", "", texto)
     return len(re.findall(r"\b[\wáéíóúüñÁÉÍÓÚÜÑ'-]+\b", texto))
+
+
+def ajustar_longitud(guion, intentos=3):
+    """Si el guion se sale del rango, pide a Gemini que lo reescriba."""
+    for intento in range(intentos):
+        palabras = contar_palabras(guion)
+        print(f"Extensión aproximada: {palabras} palabras.")
+        if PALABRAS_MINIMAS_GUION <= palabras <= PALABRAS_MAXIMAS_GUION:
+            return guion
+
+        objetivo = (PALABRAS_MINIMAS_GUION + PALABRAS_MAXIMAS_GUION) // 2
+        accion = "acortar" if palabras > PALABRAS_MAXIMAS_GUION else "ampliar"
+        print(
+            f"Fuera de rango. Reescribiendo para {accion} "
+            f"(intento {intento + 1}/{intentos})."
+        )
+        prompt = f"""
+Debes {accion} este guion documental hasta unas {objetivo} palabras
+(NUNCA menos de {PALABRAS_MINIMAS_GUION} ni más de {PALABRAS_MAXIMAS_GUION}),
+sin contar las referencias [F1] ni las indicaciones visuales entre corchetes.
+
+REGLAS:
+- Mantén las referencias [F1], [F2]... en las afirmaciones importantes.
+- No añadas datos nuevos que no estén ya en el guion.
+- Conserva el tono, la estructura y las limitaciones señaladas.
+- Devuelve solo el guion completo, sin comentarios.
+
+GUION ACTUAL ({palabras} palabras):
+{guion}
+"""
+        guion = llamar_gemini(prompt, temperatura=0.2, tokens=8192)
+    return guion
 
 
 def validar_guion(guion, documentos):
@@ -737,6 +770,7 @@ protocolos, posibles errores médicos y claridad.
 
 No inventes correcciones ni referencias. Elimina o matiza lo que no
 esté respaldado. No llames independiente a esta revisión: también es IA.
+El guion revisado debe mantenerse entre 750 y 950 palabras.
 
 Devuelve exactamente:
 1. GUION DOCUMENTAL REVISADO
@@ -852,10 +886,12 @@ def main():
 
     imprimir("FASE 2: GUION")
     guion_original = redactar_guion(tema, dossier, documentos)
+    guion_original = ajustar_longitud(guion_original)
     validar_guion(guion_original, documentos)
 
     revision = revisar_guion(tema, dossier, guion_original, documentos)
     guion_revisado = extraer_guion_revisado(revision)
+    guion_revisado = ajustar_longitud(guion_revisado)
     palabras = validar_guion(guion_revisado, documentos)
 
     imprimir("FASE 3: GUARDADO")
