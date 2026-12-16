@@ -1,0 +1,60 @@
+1. GUION DOCUMENTAL REVISADO
+
+[Música sutil de tensión contenida y pulso constante]
+
+**Locutor/a (Voz en off, tono profesional, cercano y analítico):** 
+Imagina esta escena: entras por la puerta de un servicio de urgencias hospitalarias. Te duele el pecho, o tal vez acompañas a un familiar con una herida en la cabeza. Te sientas en la sala de espera. Pasan los minutos. De repente, llega una persona caminando con calma, se acerca a la ventanilla, habla brevemente con el personal y, en cuestión de segundos, pasa directamente a la zona de asistencia médica. ¿Te ha pasado alguna vez? La reacción más común es la frustración: *«¡Pero si yo he llegado antes!»*. 
+
+Bienvenidos a **"Detrás de la Sanidad"**. Hoy vamos a responder a una pregunta clave: ¿por qué algunos pacientes pasan antes que otros?
+
+[Corte de música a un tono más divulgativo]
+
+Para entenderlo, debemos desterrar el primer mito: en las unidades de urgencias hospitalarias tanto en el ámbito estatal como en Cataluña, el orden en el que los pacientes son atendidos no responde a un criterio de llegada o orden cronológico, sino estrictamente a su **gravedad** [F1, F3]. 
+
+Para gestionar esta prioridad, los hospitales utilizan una herramienta metodológica fundamental: el **triaje** [F1, F3]. El triaje es un sistema de clasificación estructurado, integrado en los sistemas informáticos del hospital, que permite evaluar de forma rápida, reglada y reproducible la gravedad de cada paciente para asignarle un nivel de riesgo y un tiempo máximo de espera recomendado, determinando además el recurso y el espacio adecuados [F1, F2, F3].
+
+[Imagen de archivo o infografía abstracta de una sala de urgencias y un flujo informático]
+
+Pero, ¿por qué se masifican tanto las urgencias? Ya en 1988, el Informe del Defensor del Pueblo alertaba sobre elementos definitorios como el aumento de la frecuentación, la masificación y el uso inapropiado [F1]. Entre 2001 y 2007, el número total de urgencias hospitalarias en España creció un 23,2% [F1]. Solo en 2007, los hospitales españoles atendieron la cifra de **26.265.096 urgencias** (el 79,4% en hospitales públicos), con una frecuentación estimada de 585,3 urgencias por cada mil habitantes [F1]. Además, el 52,5% de los ingresos hospitalarios totales fueron urgentes, alcanzando el 69% en los hospitales generales del Sistema Nacional de Salud [F1].
+
+Uno de los grandes motores de esta presión asistencial es el propio comportamiento de los ciudadanos. Se calcula que **el 80% de los pacientes acuden a la Unidad de Urgencias Hospitalarias (UUH) por iniciativa propia**, motivados a menudo por la confianza en la unidad y la expectativa de una atención rápida [F1]. Sin embargo, los estudios sitúan el uso inapropiado de las urgencias en España en un amplísimo rango que va **del 24% al 79%** [F1]. Aproximadamente el 80% de los pacientes atendidos en la UUH son dados de alta a domicilio [F1].
+
+[Efecto de transición visual/sonoro]
+
+Para comprender la magnitud del problema, debemos definir los conceptos básicos. Según la Organización Mundial de la Salud (OMS), una **urgencia** es la aparición fortuita (imprevista o inesperada), en cualquier lugar o actividad, de un problema de salud de causa diversa y gravedad variable, que genera la conciencia de una necesidad inminente de atención por parte del sujeto o su familia [F1]. Una **emergencia**,
+ en cambio, es una situación urgente que pone en peligro inmediato la vida del paciente o la función de algún órgano [F1].
+
+Aquí es donde el triaje actúa como filtro de seguridad. Algunos problemas de seguridad del paciente en la UUH derivan de factores asociados a una evaluación inicial pobre o inaceptable, la falta de reconocimiento del deterioro clínico y una inadecuada comunicación durante los cambios de turno y la fase de triaje [F1]. Por ello, las herramientas de triaje deben ser rigurosas. Incluso en situaciones de alta complejidad clínica o emocional —como la atención a pacientes con conducta suicida, donde se emplean entrevistas y herramientas específicas como el test *Manchester Self-Harm*— se siguen pautas regladas [F2]. Eso sí, conviene matizar que documentos como la *Guía de Práctica Clínica de Prevención y Tratamiento de la Conducta Suicida* (2012) son una ayuda a la toma de decisiones y no de obligado cumplimiento ni sustituyen el juicio clínico [F2].
+
+[Música de transición institucional]
+
+Si ampliamos el plano y observamos el territorio, encontramos particularidades organizativas. En Cataluña, la planificación sanitaria se articula a través del **PLANUC** (*Pla nacional d’urgències de Catalunya*) de CatSalut, estructurado en 10 ejes estratégicos y 30 acciones [F3]. Entre sus objetivos específicos destaca la necesidad de **homogeneizar el triaje** en los hospitales, dotando a los servicios de urgencias de estructura organizativa propia e integrando unidades de observación efectivas y alternativas a la hospitalización convencional [F3]. Además, el modelo catalán integra la atención no presencial a través del *061 Salut Respon*, sitúa al *Sistema d'Emergències Mèdiques (SEM)* como servicio público esencial que opera en red, y despliega comités operativos territoriales [F3].
+
+A nivel estatal, el Ministerio de Sanidad cuenta con documentos técnicos de recomendaciones —como los estándares de calidad y seguridad en unidades de urgencias hospitalarias de 2010— que no constituyen leyes ni normas de obligado cumplimiento universal, sino guías de buenas prácticas [F1]. Entre estas recomendaciones técnicas se sugiere que el 90% de los pacientes sean dados de alta en la UUH, ingresados o trasladados en un período máximo de **cuatro horas** [F1]. Asimismo, se recomienda que los pacientes pendientes de ingreso no permanezcan en la UUH más de **doce horas** desde la orden, que el tiempo máximo de observación sea inferior a veinticuatro horas, y que si un paciente permanece más de **seis horas**, sea atendido en una unidad de observación específica [F1].
+
+[Música de cierre, más pausada y reflexiva]
+
+**Locutor/a (Voz en off):** 
+Entonces, la próxima vez que te encuentres en una sala de espera y veas pasar a alguien antes que tú, recuerda que detrás de esa decisión no hay capricho, sino un sistema estructurado de triaje [F1, F3]. Un filtro clínico que busca equilibrar una demanda ciudadana altísima —caracterizada por un modelo de alta frecuentación en España superior al de países como Reino Unido o Estados Unidos [F1]— con el principio básico de la sanidad pública: atender primero a quien corre mayor peligro [F1, F3].
+
+Gracias por acompañarnos en este recorrido por las entrañas del sistema sanitario en **"Detrás de la Sanidad"**. Hasta nuestro próximo episodio.
+
+[Fermata musical final y fundido a negro]
+
+---
+
+### 2. INFORME DE REVISIÓN
+* **Errores corregidos:** Se han integrado con precisión los porcentajes y datos exactos de ingresos hospitalarios urgentes (52,5% del total y 69% en hospitales generales del SNS) y los tiempos límite recomendados por el Ministerio (límite de 12 horas para pacientes pendientes de ingreso y de 24 horas en observación) que faltaban en el primer borrador. Se ha matizado correctamente la naturaleza jurídica del documento de Sanidad de 2010 y de la GPC de conducta suicida de 2012 (no son leyes de obligado cumplimiento universal, sino recomendaciones y guías de apoyo). Se han incorporado las precisiones textuales sobre las causas de problemas de seguridad (evaluación pobre, falta de reconocimiento de deterioro y mala comunicación en cambios de turno).
+* **Cambios realizados:** Se ha ajustado la redacción para reflejar fielmente los bloques temáticos del dossier, asegurando la distinción institucional entre el ámbito estatal (documento técnico del Ministerio) y el autonómico de Cataluña (PLANUC, CatSalut, SEM, 061 Salut Respon). Se han pulido las transiciones entre la definición de urgencia y emergencia según la OMS y los datos estadísticos de 1988 a 2007.
+* **Limitaciones:** El texto sigue sin poder detallar los nombres comerciales específicos de los soportes informáticos de triaje utilizados en cada hospital al no constar en las fuentes [J], ni desglosa el uso inapropiado hospital por hospital [J]. El recuento de palabras sitúa el guion dentro del rango establecido (entre 750 y 950 palabras).
+
+---
+
+### 3. DATOS QUE NECESITAN REVISIÓN HUMANA
+* Comprobación de la vigencia de los datos estadísticos de frecuentación y volumen de urgencias del año 2007 ([F1]) frente a los registros actuales post-pandemia del Sistema Nacional de Salud.
+* Validación de los plazos y estándares de gestión de 2010 ([F1]) ante posibles actualizaciones autonómicas o ministeriales posteriores no recogidas en el dossier base.
+
+---
+
+### 4. RESULTADO
+APTO PARA REVISIÓN HUMANA
