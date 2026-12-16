@@ -298,6 +298,79 @@ def buscar_fuentes_automaticas(tema, configuracion, urls_existentes):
     return resultados[:MAXIMO_FUENTES]
 
 
+def buscar_fuentes_con_gemini(tema, configuracion, urls_existentes):
+    """
+    Segundo respaldo: Gemini propone páginas concretas de organismos
+    oficiales. Ninguna propuesta se acepta sin descargarla y verificarla.
+    """
+    dominios = configuracion.get("canales_oficiales", [])
+    prompt = f"""
+Necesito localizar documentación REAL y específica para investigar
+un documental sobre este tema del sistema sanitario español o catalán:
+
+TEMA: {tema}
+
+Solo puedes proponer páginas o documentos que conozcas con suficiente
+certeza que existen en estos dominios oficiales autorizados:
+{json.dumps(dominios, ensure_ascii=False)}
+
+Devuelve EXCLUSIVAMENTE un array JSON de hasta 8 objetos con las claves:
+nombre, organismo, url, tipo, advertencia.
+
+REGLAS:
+- No inventes URLs, títulos de documentos, organismos ni referencias.
+- Prioriza Ministerio de Sanidad, CatSalut, Departament de Salut,
+  BOE y organismos públicos competentes según el tema.
+- Las URLs deben ser páginas concretas relacionadas con el tema,
+  no portadas genéricas.
+- No incluyas Wikipedia, prensa, blogs ni webs comerciales.
+- Si no conoces al menos dos referencias concretas y fiables,
+  devuelve únicamente [].
+- No incluyas URLs que no estés razonablemente seguro de que existen.
+"""
+    try:
+        respuesta = llamar_gemini(prompt, temperatura=0.0, tokens=4096)
+        inicio = respuesta.find("[")
+        final = respuesta.rfind("]")
+        if inicio < 0 or final <= inicio:
+            print("Gemini no devolvió una lista JSON de fuentes.")
+            return []
+        propuestas = json.loads(respuesta[inicio:final + 1])
+        if not isinstance(propuestas, list):
+            return []
+    except Exception as error:
+        print("No se pudo obtener respaldo documental de Gemini:", str(error)[:250])
+        return []
+
+    resultados = []
+    vistos = set(urls_existentes)
+
+    for fuente in propuestas:
+        if not isinstance(fuente, dict):
+            continue
+        url = str(fuente.get("url", "")).strip()
+        partes = urllib.parse.urlparse(url)
+        if partes.scheme != "https" or not dominio_autorizado(url, dominios):
+            continue
+        url = urllib.parse.urldefrag(url)[0]
+        if url in vistos:
+            continue
+        vistos.add(url)
+        resultados.append({
+            "tema": tema,
+            "nombre": str(fuente.get("nombre") or "Documento oficial")[:220],
+            "organismo": str(fuente.get("organismo") or (partes.hostname or ""))[:120],
+            "url": url,
+            "tipo": str(fuente.get("tipo") or "Documento oficial")[:120],
+            "advertencia": str(fuente.get("advertencia") or
+                "Referencia propuesta automáticamente; contenido pendiente de comprobación.")[:400],
+            "origen": "gemini_candidato"
+        })
+
+    print("Referencias oficiales propuestas por Gemini:", len(resultados))
+    return resultados[:MAXIMO_FUENTES]
+
+
 def obtener_fuentes_especificas(tema, configuracion):
     dominios = configuracion.get("canales_oficiales", [])
     registradas = configuracion.get("fuentes_iniciales", [])
@@ -342,6 +415,17 @@ def obtener_fuentes_especificas(tema, configuracion):
             tema, configuracion, urls_vistas
         )
         unicas.extend(automaticas)
+        urls_vistas.update(f.get("url") for f in automaticas)
+
+    if len(unicas) < MINIMO_FUENTES:
+        print(
+            "Los buscadores externos no han encontrado suficientes "
+            "resultados. Se activa el respaldo documental de Gemini."
+        )
+        propuestas = buscar_fuentes_con_gemini(
+            tema, configuracion, urls_vistas
+        )
+        unicas.extend(propuestas)
 
     return unicas[:MAXIMO_FUENTES]
 
