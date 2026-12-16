@@ -1,4 +1,3 @@
-
 {
   "canales_oficiales": [
     "sanidad.gob.es",
@@ -256,6 +255,30 @@
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
       "tipo": "legislación estatal",
       "advertencia": "Consultar siempre el texto consolidado."
+    },
+    {
+      "tema": "¿Por qué algunos pacientes pasan antes que otros?",
+      "nombre": "Estándares y recomendaciones de calidad y seguridad en las unidades de urgencias hospitalarias (apartado 5.3.1: triaje o clasificación del paciente)",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UUH.pdf",
+      "tipo": "documento técnico oficial",
+      "advertencia": "Documento técnico de recomendaciones; no presentarlo como normativa vigente."
+    },
+    {
+      "tema": "¿Por qué algunos pacientes pasan antes que otros?",
+      "nombre": "Guía de práctica clínica sobre evaluación y manejo de la conducta suicida (apartado 6.1: clasificación de pacientes y triaje en urgencias)",
+      "organismo": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/docs/GPC_Conducta_Suicida.pdf",
+      "tipo": "guía de práctica clínica oficial",
+      "advertencia": "Usar únicamente su apartado general sobre triaje; la guía se centra principalmente en conducta suicida."
+    },
+    {
+      "tema": "¿Por qué algunos pacientes pasan antes que otros?",
+      "nombre": "Eixos estratègics del Pla nacional d’urgències de Catalunya (PLANUC)",
+      "organismo": "CatSalut",
+      "url": "https://catsalut.gencat.cat/ca/serveis-sanitaris/urgencies-mediques/planuc/eixos-estrategics/",
+      "tipo": "planificación sanitaria oficial de Cataluña",
+      "advertencia": "Fuente específica de Cataluña; documenta la homogeneización del triaje hospitalario."
     }
   ],
   "reglas": {
